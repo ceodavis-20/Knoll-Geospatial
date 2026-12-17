@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example site | Knoll Geospatial</title>
+<meta name="description" content="Turn, zoom and switch views on a made-up example site from Knoll Geospatial.">
+<link rel="canonical" href="https://knollgeospatial.com/example.html">
+<meta property="og:title" content="Example site | Knoll Geospatial">
+<meta property="og:description" content="Turn, zoom and switch views on a made-up example site from Knoll Geospatial.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://knollgeospatial.com/example.html">
+<meta property="og:image" content="https://knollgeospatial.com/work-silverwood.jpg">
+<meta name="theme-color" content="#12110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%2312110f'/%3E%3Cg fill='none' stroke='%23cdb68c' stroke-width='1.8'%3E%3Ccircle cx='15' cy='15' r='11'/%3E%3Cpath d='M5 18C10 13 13 21 18 16S24 12 25.5 14'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="manrope-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=1">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100svh;background:var(--black)}
+h1{font-size:clamp(22px,2.4vw,30px);line-height:1.2;letter-spacing:-.02em}
+.stage{position:relative;flex:1;min-height:340px;overflow:hidden}
+.stage .model{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.title{position:absolute;left:var(--pad);top:12px;max-width:420px;display:grid;gap:6px;pointer-events:none}
+.title p{font-size:15px;line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:16px var(--pad)}
+.zoom button{min-width:46px;font-size:20px}
+.small{padding:12px var(--pad) 18px;font-size:13px;line-height:1.5;color:var(--quiet);text-align:center}
+@media (max-width:1000px){.title p{font-size:14px}.bar .views:first-child{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="width:100%">
+  <a class="brand" href="./" aria-label="Knoll Geospatial, home"><svg aria-hidden="true" viewBox="0 0 30 30" width="30" height="30" fill="none" stroke="#cdb68c" stroke-width="1.5"><circle cx="15" cy="15" r="13"/><path d="M4 18C9 13 13 21 18 16S25 12 27 14"/><path d="M6 23C11 19 15 25 20 21S25 19 26 20"/></svg><span>KNOLL GEOSPATIAL</span></a>
+  <nav class="links" aria-label="Main"><a href="./">Back to home</a><a href="./#contact">Start a project</a></nav>
+  <a class="portal" href="https://models.knollgeospatial.com/"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Client portal</a>
+</div></header>
+<main class="stage">
+  <canvas class="model" id="m" tabindex="0" role="img" aria-label="Made-up example site. Use the arrow keys to turn it, and plus and minus to zoom."></canvas>
+  <div class="title"><h1>Example site</h1><p>This campus is made up. Drag to turn it and scroll or pinch to zoom.</p></div>
+</main>
+<div class="bar">
+      <div class="views" role="group" aria-label="Ways to see the model">
+        <button type="button" data-view="photo" aria-pressed="true">3D model</button>
+        <button type="button" data-view="points" aria-pressed="false">Point cloud</button>
+        <button type="button" data-view="mesh" aria-pressed="false">Wireframe</button>
+        <button type="button" data-view="map" aria-pressed="false">Straight down</button>
+      </div>
+      <div class="views zoom" role="group" aria-label="Zoom"><button type="button" id="out" aria-label="Zoom out">&minus;</button><button type="button" id="in" aria-label="Zoom in">+</button></div>
+</div>
+<p class="small">For looking around only. Nothing Knoll Geospatial delivers is a survey.</p>
+<script src="site-model.js?v=1"></script>
+<script>
+const m = document.getElementById('m');
+let view = 'photo', zoom = 1, shown = 1, pitch = 0.52, held = false, turn = 0;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const zoomBy = (f) => { zoom = clamp(zoom * f, 0.6, 4); };
+KGSite(m, () => { shown += (zoom - shown) * 0.18; return { mode: view, zoom: shown * (view === 'map' ? 0.78 : 0.98), pitch, hold: held, turn }; });
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
+  view = b.dataset.view;
+  document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+}));
+document.getElementById('in').onclick = () => zoomBy(1.35);
+document.getElementById('out').onclick = () => zoomBy(1 / 1.35);
+m.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+// drag up and down tilts, two fingers zoom
+const fingers = new Map(); let gap = 0;
+m.addEventListener('pointerdown', (e) => { m.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; held = true; });
+m.addEventListener('pointermove', (e) => {
+  const p = fingers.get(e.pointerId); if (!p) return;
+  if (fingers.size === 1) pitch = clamp(pitch + (e.clientY - p[1]) * 0.004, 0.22, 1.4);
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoomBy(d / gap); gap = d; }
+});
+['pointerup', 'pointercancel'].forEach((n) => m.addEventListener(n, (e) => { fingers.delete(e.pointerId); gap = 0; }));
+m.addEventListener('keydown', (e) => {
+  const k = e.key;
+  if (k === 'ArrowLeft') turn -= 0.12; else if (k === 'ArrowRight') turn += 0.12;
+  else if (k === 'ArrowUp') pitch = clamp(pitch + 0.08, 0.22, 1.4); else if (k === 'ArrowDown') pitch = clamp(pitch - 0.08, 0.22, 1.4);
+  else if (k === '+' || k === '=') zoomBy(1.2); else if (k === '-') zoomBy(1 / 1.2); else return;
+  held = true; e.preventDefault();
+});
+</script>
+</body>
+</html>
