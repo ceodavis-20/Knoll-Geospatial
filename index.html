@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Knoll Geospatial | Drone-built 3D site models</title>
-<meta name="description" content="Knoll Geospatial flies your site by drone and hands it back as a 3D model your whole team can open in a browser. Working across the United States.">
+<title>Knoll Geospatial | 3D site models and aerial imagery</title>
+<meta name="description" content="Drone-captured 3D site models and aerial imagery for engineering firms, delivered in a private online viewer. Serving clients across the United States.">
 <link rel="canonical" href="https://knollgeospatial.com/">
-<meta property="og:title" content="Knoll Geospatial | Drone-built 3D site models">
-<meta property="og:description" content="Knoll Geospatial flies your site by drone and hands it back as a 3D model your whole team can open in a browser. Working across the United States.">
+<meta property="og:title" content="Knoll Geospatial | 3D site models and aerial imagery">
+<meta property="og:description" content="Drone-captured 3D site models and aerial imagery for engineering firms, delivered in a private online viewer. Serving clients across the United States.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://knollgeospatial.com/">
 <meta property="og:image" content="https://knollgeospatial.com/example-beaumont.jpg">
@@ -46,14 +46,13 @@ section{padding:clamp(72px,8vw,112px) var(--pad);scroll-margin-top:0}
 #example img{position:absolute;right:0;top:0;width:auto;max-width:none;height:100%}
 #example .wrap{position:relative;min-height:clamp(540px,46vw,760px);padding:clamp(64px,7vw,104px) 0}
 #example .words{display:grid;gap:20px;justify-items:start;max-width:min(440px,34vw)}
-.work{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:40px 28px}
-.tile{grid-column:span 5;display:grid;gap:14px;align-content:start}
-.tile img{height:clamp(200px,17vw,240px);object-fit:cover;border-radius:14px;background:#000}
-.tile.a{grid-column:span 12}.tile.b{grid-column:span 8}
-.tile.a img,.tile.b img{height:clamp(260px,33vw,480px)}
-.tile.fit img{object-fit:contain}
+.lead{display:grid;gap:14px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.tile{display:grid;gap:16px;align-content:start}
+.tile img{height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:14px;background:#0e0d0c}
 .tile h3{font-size:19px;line-height:1.4}
 .tile p{font-size:15px;color:var(--quiet)}
+.fine{font-size:14px;color:var(--quiet)}
 #about{background:var(--bg-2)}
 #about .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px 88px}
 #about .words{display:grid;gap:22px;align-content:start;max-width:40em}
@@ -75,7 +74,6 @@ textarea{min-height:130px;resize:vertical}
 .note{flex:1 1 280px;font-size:14px;line-height:1.5;color:var(--quiet)}
 .note.ok{color:var(--ink)}
 .trap{display:none}
-@media (max-width:1000px){.tile{grid-column:span 10}.tile img{height:clamp(200px,30vw,300px)}}
 @media (max-width:1000px){
   .hero{min-height:0}
   .hero-body{padding-top:min(72vw,460px);padding-bottom:40px}
@@ -94,7 +92,8 @@ textarea{min-height:130px;resize:vertical}
   #example img{position:static;width:100%;height:auto}
 }
 @media (max-width:350px){.links a:nth-child(3){display:none}}
-@media (max-width:600px){.work{grid-template-columns:minmax(0,1fr)}.tile,.tile.a,.tile.b{grid-column:1}.tile img{height:60vw}form{grid-template-columns:minmax(0,1fr)}.pitch p{font-size:18px}}
+@media (max-width:800px){.work{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){form{grid-template-columns:minmax(0,1fr)}.pitch p{font-size:18px}}
 </style>
 </head>
 <body id="top">
@@ -118,11 +117,11 @@ textarea{min-height:130px;resize:vertical}
     <div class="wrap">
       <div class="pitch">
         <h1>One flight. Every way to see your site.</h1>
-        <p>Knoll Geospatial flies your site by drone and hands it back as a 3D model your whole team can open in a browser.</p>
-        <div class="btns"><a class="btn" href="https://models.knollgeospatial.com/example/">Explore an example site<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#contact">Start a project</a></div>
+        <p>Drone-captured 3D models and aerial imagery, delivered to your team in a private online viewer.</p>
+        <div class="btns"><a class="btn" href="https://models.knollgeospatial.com/example/">View an example site<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#contact">Start a project</a></div>
       </div>
       <div class="film-note">
-        <span>Beaumont, California. A real site in 3D.</span>
+        <span>Wastewater treatment plant, Beaumont, CA</span>
         <button type="button" id="filmBtn" class="paused" aria-label="Play the turning model"><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
     </div>
@@ -133,14 +132,14 @@ textarea{min-height:130px;resize:vertical}
 <!-- ============ SERVICES ============ -->
 <section id="services">
   <div class="wrap stack">
-    <h2>Everything you'd want to see, without the drive.</h2>
+    <h2>Site documentation for engineering teams</h2>
     <div class="services">
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>3D site models</h3><p>A textured model of the whole site. It opens in a web browser, turns and zooms, and needs nothing installed.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="2"/><circle cx="15" cy="6" r="1.4"/><circle cx="17" cy="13" r="2.4"/><circle cx="9" cy="16" r="2.6"/><circle cx="4" cy="13" r="1"/><circle cx="15" cy="19" r="1"/></svg><h3>Photo-real 3D</h3><p>Gaussian splats, the newest way to see a site in 3D. Pipes, railings and trees look the way they do in person.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg><h3>Orthomosaic photo maps</h3><p>One sharp, straight-down picture of the entire site, stitched together from hundreds of photos.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-9 6 2 10-6 2-4 4-4 6-4"/><path d="M16 5l4 3-3 4"/></svg><h3>Progress flights</h3><p>The same flight on a set schedule, so everyone on the job can see how the site is moving.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><h3>Inspection photography</h3><p>Close, detailed photos of roofs, structures and places that are hard to reach from the ground.</p></div>
-      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>A private project portal</h3><p>Your team signs in by email to walk through the site and save its own photos of any view.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><h3>3D site models</h3><p>A textured 3D model of the full site, viewable in any web browser with no software to install.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="2"/><circle cx="15" cy="6" r="1.4"/><circle cx="17" cy="13" r="2.4"/><circle cx="9" cy="16" r="2.6"/><circle cx="4" cy="13" r="1"/><circle cx="15" cy="19" r="1"/></svg><h3>Gaussian splats</h3><p>Photorealistic 3D that captures piping, railings and vegetation in lifelike detail.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16"/></svg><h3>Orthomosaic imagery</h3><p>One high-resolution overhead image of the entire site, assembled from hundreds of photos.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-9 6 2 10-6 2-4 4-4 6-4"/><path d="M16 5l4 3-3 4"/></svg><h3>Progress documentation</h3><p>Repeat flights on a set schedule that document how a project changes over time.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><h3>Inspection photography</h3><p>Detailed aerial photos of roofs, structures and hard-to-reach areas.</p></div>
+      <div><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Client portal</h3><p>Private access by verified email, where your team can explore each site and export images.</p></div>
     </div>
   </div>
 </section>
@@ -150,8 +149,8 @@ textarea{min-height:130px;resize:vertical}
   <picture><source media="(max-width:1000px)" srcset="example-beaumont-phone.jpg"><img src="example-beaumont.jpg" width="2000" height="1000" alt="3D view of a wastewater treatment plant in Beaumont, California, with its tanks, buildings and roads" loading="lazy"></picture>
   <div class="wrap">
     <div class="words">
-      <h2>Take a look around a real one.</h2>
-      <p>This is a treatment plant in Beaumont, California, built from a single day of drone photos. Turn it, zoom in and switch views, the same way your team would with yours. No sign-in.</p>
+      <h2>Explore a completed site</h2>
+      <p>A wastewater treatment plant in Beaumont, California, captured in a single day. Orbit, zoom and switch between views, just as your team would with your own site. No sign-in required.</p>
       <a class="btn" href="https://models.knollgeospatial.com/example/">Open the example site<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -160,33 +159,26 @@ textarea{min-height:130px;resize:vertical}
 <!-- ============ RECENT WORK ============ -->
 <section id="work">
   <div class="wrap stack">
-    <h2>Recent work</h2>
+    <div class="lead"><h2>Recent work</h2><p>Selected deliverables from recent projects in Southern California.</p></div>
     <div class="work">
-      <figure class="tile a">
-        <img src="work-silverwood.jpg" width="1400" height="1050" alt="Two concrete intake towers and their bridges on Lake Silverwood" loading="lazy">
-        <figcaption><h3>Lake Silverwood intake structure</h3><p>Drone photography, Lake Silverwood, CA</p></figcaption>
-      </figure>
-      <figure class="tile b">
-        <img src="work-treatment.jpg" width="1400" height="788" alt="Wide view of a treatment facility under construction with mountains behind" loading="lazy">
-        <figcaption><h3>Treatment facility overview</h3><p>Drone photography, Beaumont, CA</p></figcaption>
-      </figure>
-      <figure class="tile fit">
-        <img src="work-residential.jpg" width="1400" height="562" alt="3D model of a residential development" loading="lazy">
-        <figcaption><h3>Residential development</h3><p>3D site model</p></figcaption>
-      </figure>
-      <figure class="tile fit">
-        <img src="work-pointcloud.jpg" width="1400" height="800" alt="Point cloud of a commercial building and its parking lots" loading="lazy">
-        <figcaption><h3>Commercial property</h3><p>Point cloud</p></figcaption>
+      <figure class="tile">
+        <img src="work-splat-1.jpg" srcset="work-splat-1-small.jpg 900w, work-splat-1.jpg 1800w" sizes="(max-width:800px) 92vw, 640px" width="1800" height="1125" alt="Aerial 3D view of a wastewater treatment plant with six round tanks, rectangular basins, buildings and trees" loading="lazy">
+        <figcaption><h3>Gaussian splat</h3><p>Wastewater treatment plant, Laguna Niguel, CA</p></figcaption>
       </figure>
       <figure class="tile">
-        <img src="work-roundabout.jpg" width="907" height="705" alt="Roundabout seen from straight above" loading="lazy">
-        <figcaption><h3>Roundabout</h3><p>Orthomosaic photo map</p></figcaption>
+        <img src="work-mesh-1.jpg" srcset="work-mesh-1-small.jpg 900w, work-mesh-1.jpg 1800w" sizes="(max-width:800px) 92vw, 640px" width="1800" height="1125" alt="3D model of a desert power plant at low sun, with three generating units, a storage tank and a switchyard" loading="lazy">
+        <figcaption><h3>3D mesh model</h3><p>Power plant, North Palm Springs, CA</p></figcaption>
       </figure>
       <figure class="tile">
-        <img src="work-apartment.jpg" width="834" height="726" alt="Apartment complex seen from straight above" loading="lazy">
-        <figcaption><h3>Apartment complex</h3><p>Orthomosaic photo map</p></figcaption>
+        <img src="work-ortho-1.jpg" srcset="work-ortho-1-small.jpg 900w, work-ortho-1.jpg 1800w" sizes="(max-width:800px) 92vw, 640px" width="1800" height="1125" alt="Treatment plant seen from straight above, with a chain of distances traced along a road" loading="lazy">
+        <figcaption><h3>Orthomosaic</h3><p>Treatment plant, Corona, CA, with distances traced in the viewer</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="work-elevation-1.jpg" srcset="work-elevation-1-small.jpg 900w, work-elevation-1.jpg 1800w" sizes="(max-width:800px) 92vw, 640px" width="1800" height="1125" alt="Elevation map of a site from straight above, colored by height, with contour lines and a profile line" loading="lazy">
+        <figcaption><h3>Bare-earth elevation model</h3><p>Treatment plant, Banning, CA, with 5 ft contours and an elevation profile</p></figcaption>
       </figure>
     </div>
+    <p class="fine">Distances, elevations and contours are approximate and shown for visualization only. They are not survey data.</p>
   </div>
 </section>
 
@@ -194,14 +186,14 @@ textarea{min-height:130px;resize:vertical}
 <section id="about">
   <div class="wrap">
     <div class="words">
-      <h2>A clear picture of the site, early.</h2>
-      <p>A good look at the site makes for a stronger proposal, and getting it sooner helps you win the work. We fly it, build it and put it in front of your whole team.</p>
-      <p>Knoll Geospatial is run by Davis Knoll, so you deal with the same person from the first call to the finished model.</p>
+      <h2>A clear view of the site from the start</h2>
+      <p>We give engineering firms a current, detailed view of a site to support proposals, planning and project communication.</p>
+      <p>Knoll Geospatial is owned and operated by Davis Knoll, your point of contact from the first call to final delivery.</p>
     </div>
     <dl>
-      <div><dt>Results as fast as you need them</dt><dd>Tell us your deadline and we'll plan around it</dd></div>
-      <div><dt>Anywhere in the United States</dt><dd>We bring the drone to your site</dd></div>
-      <div><dt>FAA Part 107</dt><dd>Certified remote pilot</dd></div>
+      <div><dt>Results as fast as you need them</dt><dd>Flights and delivery scheduled around your deadline</dd></div>
+      <div><dt>Anywhere in the United States</dt><dd>On-site capture wherever your project is</dd></div>
+      <div><dt>FAA Part 107 certified</dt><dd>Flown by a certified remote pilot</dd></div>
     </dl>
   </div>
 </section>
@@ -211,17 +203,17 @@ textarea{min-height:130px;resize:vertical}
   <div class="wrap">
     <div class="words">
       <h2>Start a project</h2>
-      <p>Tell us where the site is and what you'd like to see. We'll write back with a plan and a price.</p>
-      <div class="reach"><a href="tel:+19518700638">(951) 870-0638</a><a href="mailto:ceo.davis@knollgeospatial.com">ceo.davis@knollgeospatial.com</a><span>Working across the United States</span></div>
+      <p>Share the site location and what you need. We will reply with a scope and a quote.</p>
+      <div class="reach"><a href="tel:+19518700638">(951) 870-0638</a><a href="mailto:ceo.davis@knollgeospatial.com">ceo.davis@knollgeospatial.com</a><span>Serving clients across the United States</span></div>
     </div>
     <form id="contactForm">
-      <div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+      <div class="f"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="f"><label for="company">Company (optional)</label><input id="company" name="company" type="text" autocomplete="organization"></div>
-      <div class="f"><label for="type">What do you need?</label><select id="type" name="type"><option>3D site model</option><option>Orthomosaic photo map</option><option>Progress flights</option><option>Inspection photography</option><option>A few of these</option><option>Not sure yet</option></select></div>
-      <div class="f full"><label for="message">Tell us about the site</label><textarea id="message" name="message" placeholder="Where it is, roughly how big, and when you need it" required></textarea></div>
+      <div class="f"><label for="type">Service</label><select id="type" name="type"><option>3D site model</option><option>Gaussian splat</option><option>Orthomosaic imagery</option><option>Progress documentation</option><option>Inspection photography</option><option>Multiple services</option><option>Not sure yet</option></select></div>
+      <div class="f full"><label for="message">Project details</label><textarea id="message" name="message" placeholder="Site location, approximate size and timeline" required></textarea></div>
       <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="send"><button class="btn" type="submit">Send request</button><p class="note" id="formNote" role="status">This writes an email to Davis for you to send. He'll reply to the address you enter.</p></div>
+      <div class="send"><button class="btn" type="submit">Send request</button><p class="note" id="formNote" role="status">We will reply to the email address you enter.</p></div>
     </form>
   </div>
 </section>
@@ -229,7 +221,7 @@ textarea{min-height:130px;resize:vertical}
 
 <footer>
   <div class="wrap">
-    <p>Knoll Geospatial LLC is not a licensed land surveyor or engineer, and nothing we deliver is a survey. Our models, maps and photos are for visualization, planning and documentation. Don't use them to set boundaries, for construction layout, or in place of work by a licensed professional.</p>
+    <p>Knoll Geospatial LLC is not a licensed land surveyor or engineer, and nothing we deliver is a survey. Our models, maps and photos are for visualization, planning and documentation. They are not to be used to set boundaries, for construction layout, or in place of work by a licensed professional.</p>
     <div class="foot"><span>© <span id="year">2026</span> Knoll Geospatial LLC</span><span>FAA Part 107 certified remote pilot</span><a href="https://models.knollgeospatial.com/">Client portal</a></div>
   </div>
 </footer>
@@ -261,15 +253,15 @@ new IntersectionObserver((e) => { inView = e[0].isIntersecting; showFilm(); }).o
 // ---- Contact form ----
 // FORM_KEY is the public Web3Forms key that emails each request to Davis.
 // While it is empty, the form writes the email for the visitor to send.
-const FORM_KEY = '';
+const FORM_KEY = 'e0fc8ae2-f209-460f-b7e2-eace3832d78f';
 const FORM_TO = 'ceo.davis@knollgeospatial.com';
 const cForm = document.getElementById('contactForm'), cNote = document.getElementById('formNote'), cBtn = cForm.querySelector('button');
 const say = (html, ok) => { cNote.innerHTML = html; cNote.classList.toggle('ok', !!ok); };
 const REACH = '<a href="mailto:' + FORM_TO + '">' + FORM_TO + '</a> or <a href="tel:+19518700638">(951) 870-0638</a>';
 function openDraft(d) {
-  const body = d.message + '\n\nWhat I need: ' + d.type + '\nName: ' + d.name + (d.company ? '\nCompany: ' + d.company : '') + '\nEmail: ' + d.email;
+  const body = d.message + '\n\nService: ' + d.type + '\nName: ' + d.name + (d.company ? '\nCompany: ' + d.company : '') + '\nEmail: ' + d.email;
   location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent('Project request from ' + d.name) + '&body=' + encodeURIComponent(body);
-  say('Your email app should open with this request filled in. Press send there to finish. Nothing opened? Reach Davis at ' + REACH + '.', true);
+  say('Your email app should open with this request filled in. Press send there to finish. If nothing opened, contact us at ' + REACH + '.', true);
 }
 cForm.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -282,9 +274,9 @@ cForm.addEventListener('submit', async (e) => {
       body: JSON.stringify({ access_key: FORM_KEY, subject: 'Project request from ' + d.name, from_name: 'Knoll Geospatial website', replyto: d.email, name: d.name, email: d.email, company: d.company, need: d.type, message: d.message }) });
     const out = await res.json();
     if (!res.ok || !out.success) throw new Error(out.message || res.status);
-    cForm.reset(); say('Your request is on its way. Davis will reply by email.', true);
+    cForm.reset(); say('Thank you. Your request has been sent, and we will reply by email.', true);
   } catch (err) {
-    say('That didn\u2019t go through, and your message is still here. Try again, or reach Davis at ' + REACH + '.');
+    say('Your request could not be sent. Please try again, or contact us at ' + REACH + '.');
   }
   cBtn.disabled = false; cBtn.textContent = 'Send request';
 });
