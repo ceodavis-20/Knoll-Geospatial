@@ -242,7 +242,7 @@ function filmSource() {
 }
 function showFilm() {
   if (wanted && !film.src) { const src = filmSource(); if (!src) { filmBtn.hidden = true; return; } film.src = src; }
-  if (wanted && inView) film.play().catch(() => { wanted = false; mark(); }); else film.pause();
+  if (wanted && inView) film.play().catch((e) => { if (e.name === 'NotAllowedError') { wanted = false; mark(); } }); else film.pause();
   mark();
 }
 function mark() { filmBtn.classList.toggle('paused', !wanted); filmBtn.setAttribute('aria-label', wanted ? 'Pause the turning model' : 'Play the turning model'); }
