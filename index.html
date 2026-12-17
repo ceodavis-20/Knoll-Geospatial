@@ -10,22 +10,30 @@
 <meta property="og:description" content="Knoll Geospatial flies your site by drone and hands it back as a 3D model your whole team can open in a browser. Working across the United States.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://knollgeospatial.com/">
-<meta property="og:image" content="https://knollgeospatial.com/work-silverwood.jpg">
+<meta property="og:image" content="https://knollgeospatial.com/example-beaumont.jpg">
 <meta name="theme-color" content="#12110f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%2312110f'/%3E%3Cg fill='none' stroke='%23cdb68c' stroke-width='1.8'%3E%3Ccircle cx='15' cy='15' r='11'/%3E%3Cpath d='M5 18C10 13 13 21 18 16S24 12 25.5 14'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="manrope-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=1">
 <style>
 .hero{position:relative;min-height:min(860px,100svh);display:flex;flex-direction:column;background:var(--black);overflow:hidden}
-.hero>.model{position:absolute;inset:0;width:100%;height:100%}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(14,13,12,.94) 18%,rgba(14,13,12,0) 50%)}
+.film{position:absolute;top:0;right:0;bottom:0;width:min(76%,1560px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film video{opacity:0;transition:opacity .6s}
+.film video.on{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(78deg,rgba(14,13,12,.96) 20%,rgba(14,13,12,.55) 38%,rgba(14,13,12,0) 54%)}
 .hero-body{position:relative;flex:1;display:flex;align-items:flex-end;padding:32px var(--pad) 56px;pointer-events:none}
 .hero-body .wrap{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
 .hero-body .wrap>*{pointer-events:auto}
-.pitch{max-width:560px;display:grid;gap:22px}
+.pitch{max-width:min(540px,37vw);display:grid;gap:22px}
+.pitch .btns{width:max-content}
 h1{font-size:clamp(42px,5.5vw,76px);line-height:1;letter-spacing:-.035em;color:var(--bright)}
-.pitch p{font-size:19px;max-width:34em;color:#d9d3c8}
-.hero-views{display:grid;gap:10px;justify-items:end}
+.pitch p{font-size:19px;max-width:25em;color:#d9d3c8}
+.film-note{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4;color:#e6e0d5;padding:5px 5px 5px 18px;border-radius:999px;background:rgba(14,13,12,.66)}
+.film-note button{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(236,231,223,.32);border-radius:50%;background:rgba(18,17,15,.72);color:#f3eee6;cursor:pointer}
+.film-note button:hover{border-color:var(--tan);color:var(--tan-2)}
+.film-note .i-play,.film-note .paused .i-pause{display:none}
+.film-note .paused .i-play{display:block}
 .hint{font-size:14px;line-height:1.4;color:var(--quiet)}
 section{padding:clamp(72px,8vw,112px) var(--pad);scroll-margin-top:0}
 .stack{display:grid;gap:clamp(36px,4vw,56px)}
@@ -72,7 +80,10 @@ textarea{min-height:130px;resize:vertical}
   .hero{min-height:0}
   .hero-body{padding-top:min(72vw,460px);padding-bottom:40px}
   .hero-body .wrap{display:grid;gap:28px}
-  .hero-views{justify-items:stretch}
+  .pitch{max-width:560px}
+  .film-note{justify-self:start}
+  .pitch .btns{width:auto}
+  .film{top:108px;bottom:auto;width:100%;height:min(72vw,460px);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
   .shade{display:none}
   #about .wrap,#contact .wrap{grid-template-columns:minmax(0,1fr)}
   #example{padding:72px 0 0}
@@ -82,6 +93,7 @@ textarea{min-height:130px;resize:vertical}
   #example{display:flex;flex-direction:column}
   #example img{position:static;width:100%;height:auto}
 }
+@media (max-width:350px){.links a:nth-child(3){display:none}}
 @media (max-width:600px){.work{grid-template-columns:minmax(0,1fr)}.tile,.tile.a,.tile.b{grid-column:1}.tile img{height:60vw}form{grid-template-columns:minmax(0,1fr)}.pitch p{font-size:18px}}
 </style>
 </head>
@@ -90,7 +102,10 @@ textarea{min-height:130px;resize:vertical}
 
 <!-- ============ FIRST SCREEN ============ -->
 <div class="hero">
-  <canvas class="model" id="heroModel" role="img" aria-label="Slowly turning 3D model of a made-up site with buildings, roads, trees and cars"></canvas>
+  <div class="film">
+    <picture><source media="(max-width:1000px)" srcset="beaumont-turn-phone.jpg"><img src="beaumont-turn.jpg" width="1600" height="1000" fetchpriority="high" alt="A wastewater treatment plant in Beaumont, California, as a 3D model seen from above"></picture>
+    <video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
   <div class="shade" aria-hidden="true"></div>
   <header class="top">
     <div class="wrap">
@@ -106,14 +121,9 @@ textarea{min-height:130px;resize:vertical}
         <p>Knoll Geospatial flies your site by drone and hands it back as a 3D model your whole team can open in a browser.</p>
         <div class="btns"><a class="btn" href="https://models.knollgeospatial.com/example/">Explore an example site<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn line" href="#contact">Start a project</a></div>
       </div>
-      <div class="hero-views" data-for="heroModel">
-      <div class="views" role="group" aria-label="Ways to see the model">
-        <button type="button" data-view="photo" aria-pressed="true">3D model</button>
-        <button type="button" data-view="points" aria-pressed="false">Point cloud</button>
-        <button type="button" data-view="mesh" aria-pressed="false">Wireframe</button>
-        <button type="button" data-view="map" aria-pressed="false">Straight down</button>
-      </div>
-      <span class="hint">Example model. Drag to turn it.</span>
+      <div class="film-note">
+        <span>Beaumont, California. A real site in 3D.</span>
+        <button type="button" id="filmBtn" class="paused" aria-label="Play the turning model"><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </div>
     </div>
   </div>
@@ -224,25 +234,29 @@ textarea{min-height:130px;resize:vertical}
   </div>
 </footer>
 
-<script src="site-model.js?v=1"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// ---- Turning models ----
-// Big screens: the model sits to the right of the headline. Phones: above it.
-const hero = document.getElementById('heroModel');
-let view = 'photo';
-if (window.KGSite) {
-  KGSite(hero, () => {
-    const wide = innerWidth > 1000, flat = view === 'map', h = hero.clientHeight;
-    return wide ? { mode: view, zoom: flat ? 0.64 : 0.78, cx: 0.7, cy: 0.44 }
-                : { mode: view, zoom: flat ? 0.72 : 0.96, cx: 0.5, cy: (110 + Math.min(innerWidth * 0.72, 460) / 2) / h };
-  });
+// ---- Turning model ----
+// The still picture is the film's first frame, so it shows at once and the film fades in over it.
+const film = document.getElementById('film'), filmBtn = document.getElementById('filmBtn');
+let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
+let inView = true;
+function filmSource() {
+  const phone = innerWidth <= 1000 ? '-phone' : '';
+  if (film.canPlayType('video/mp4; codecs="av01.0.08M.10"')) return 'beaumont-turn' + phone + '.av1.mp4';
+  if (film.canPlayType('video/mp4; codecs="hvc1.1.6.L123.B0"')) return 'beaumont-turn' + phone + '.hevc.mp4';
+  return '';
 }
-document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
-  view = b.dataset.view;
-  document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-}));
+function showFilm() {
+  if (wanted && !film.src) { const src = filmSource(); if (!src) { filmBtn.hidden = true; return; } film.src = src; }
+  if (wanted && inView) film.play().catch(() => { wanted = false; mark(); }); else film.pause();
+  mark();
+}
+function mark() { filmBtn.classList.toggle('paused', !wanted); filmBtn.setAttribute('aria-label', wanted ? 'Pause the turning model' : 'Play the turning model'); }
+film.addEventListener('playing', () => film.classList.add('on'));
+filmBtn.addEventListener('click', () => { wanted = !wanted; showFilm(); });
+new IntersectionObserver((e) => { inView = e[0].isIntersecting; showFilm(); }).observe(film);
 
 // ---- Contact form ----
 // FORM_KEY is the public Web3Forms key that emails each request to Davis.
